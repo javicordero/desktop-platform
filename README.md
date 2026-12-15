@@ -30,3 +30,7 @@ Los repositorios se sitúan al mismo nivel. Para importar una revisión, ejecuta
 - [WayScrollShot, captura](https://github.com/jswysnemc/wayscrollshot/blob/ab15b8a44326b1c20252447ab6b656333d116649/src/capture.rs): separa región y proveedor; sus rutas KWin, GNOME y grim dependen del entorno. Aquí se usa el portal ya integrado en Grabador.
 - [Shotori, sesión](https://github.com/shotori-screenshot/shotori/blob/aa1fc73a547570cfe7404d2aff9172d70b9a6d60/src/platform/scroll_capture/session.rs): separar adquisición y ensamblado, evitar colas de imágenes y contar inactividad desde el avance verificado. No necesitamos su backend wlroots.
 - [Portal ScreenCast](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.ScreenCast.html).
+
+## Antes de publicar un consumidor
+
+Con la fuente privada actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si falla, revisa las diferencias antes de sincronizar. Es un paso local previo a la etiqueta o publicación manual; no necesita credenciales en la CI del consumidor.
