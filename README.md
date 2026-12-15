@@ -1,6 +1,6 @@
 # desktop-platform
 
-Fuente privada de las piezas compartidas para Linux. Cada aplicación se compila por separado. Sin daemon, sesión especial ni acceso de los usuarios a este repositorio.
+Componentes públicos de escritorio para Linux. Cada aplicación se compila de forma independiente con sus copias locales.
 
 | Paquete | Contrato | Consumidores |
 |---|---|---|
@@ -19,11 +19,26 @@ Requiere Rust edición 2024, bibliotecas de desarrollo de Rune, pkg-config y GSt
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
-./sync.sh grabador --check
-./sync.sh capturador --check
 ```
 
-Los repositorios se sitúan al mismo nivel. Para importar una revisión, ejecuta `./sync.sh nombre` con los directorios de destino limpios, revisa el diff y ejecuta las pruebas del consumidor. Cada aplicación versiona las dos copias en `vendor/` y fija su propio Cargo.lock y parches de Rune. Publicar una copia en una aplicación pública hace visible ese código; revisa su alcance antes de hacerlo. El resto del repositorio sigue privado.
+## Versiones y actualizaciones
+
+Los dos paquetes avanzan juntos. `v0.2.0` añade diagnóstico sin abrir el diálogo de permisos, comprobación compartida de complementos y un contorno de selección que contrasta con el acento. Antes de 1.0, sube el segundo número para cambios de contrato y el tercero para correcciones compatibles. Versiona ambos manifiestos y `Cargo.lock`, prueba las copias y etiqueta el commit validado. La etiqueta de la plataforma no publica una versión de las aplicaciones.
+
+Ejecuta `capturador --desktop-capabilities` o `grabador --desktop-capabilities` en Linux. El diagnóstico consulta las propiedades de ScreenCast con un límite de cinco segundos, sin solicitar una sesión, y comprueba los complementos que requiere cada consumidor para vídeo. `supports` filtra fuentes y cursores; no garantiza permisos, dos pantallas disponibles ni entrega de datos. El audio opcional se valida al solicitarlo. Como en [OBS](https://github.com/obsproject/obs-studio/blob/master/plugins/linux-pipewire/screencast-portal.c), se usa la información del portal en lugar del nombre del escritorio.
+
+### Validación cruzada
+
+Coloca los repositorios al mismo nivel. Para validar solo [Capturador](https://github.com/javicordero/capturador), añade `capturador` al comando. Sin argumento se incluyen Capturador y Grabador; para las pruebas de este último se necesitan también `videorate`, `matroskamux` y `x264enc`.
+
+```sh
+./update.sh --check  # Detectar diferencias. Si coincide, compilar y probar.
+./update.sh --apply  # Preparar las copias desactualizadas, compilar y probar.
+```
+
+El script comprueba la plataforma y revisa los destinos antes de escribir. Solo sincroniza manifiestos, `src/lib.rs` y las versiones de las dependencias locales del lockfile. Una modificación de dependencias transitivas requiere revisión manual si Cargo rechaza `--locked`. Cada aplicación mantiene sus parches de Rune. Si una prueba falla, quedan los cambios para inspeccionar; el script no confirma ni publica. Para una sola copia sin pruebas, usa `./sync.sh capturador` o `./sync.sh grabador`.
+
+En pushes a `main` y solicitudes de cambios, GitHub Actions aplica el candidato a un checkout temporal de Capturador y ejecuta la validación. Las pruebas cruzadas completas se ejecutan localmente con ambos repositorios.
 
 ## Referencias
 
@@ -33,4 +48,4 @@ Los repositorios se sitúan al mismo nivel. Para importar una revisión, ejecuta
 
 ## Antes de publicar un consumidor
 
-Con la fuente privada actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si falla, revisa las diferencias antes de sincronizar. Es un paso local previo a la etiqueta o publicación manual; no necesita credenciales en la CI del consumidor.
+Con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si falla, revisa las diferencias antes de sincronizar. Es un paso local previo a la etiqueta o publicación manual; no necesita credenciales en la CI del consumidor.
