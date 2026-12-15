@@ -4,7 +4,7 @@ Componentes públicos de escritorio para Linux. Cada aplicación se compila de f
 
 | Paquete | Contrato | Consumidores |
 |---|---|---|
-| `desktop-capture` | Ejecutar en un worker. `with_sources` valida fuente, cursor y selección múltiple, solicita una sesión ScreenCast sin persistencia y cierra al salir. `None` es cancelación, `Err` fallo. Mantener `Input` hasta detener el pipeline. `Frames` sirve muestras RGBA prestadas a resolución física. | Grabador, Capturador |
+| `desktop-capture` | Ejecutar en un worker. `with_sources` valida fuente, cursor y selección múltiple, solicita una sesión ScreenCast sin persistencia y cierra al salir. `None` es cancelación, `Err` fallo. Mantener `Input` hasta detener el pipeline. `Frames` sirve muestras RGBA prestadas a resolución física. Desde 0.3.0, `poll_for` acepta la espera del consumidor; `poll` conserva 50 ms. | Grabador, Capturador |
 | `desktop-region` | `Crop` y selector Rune sobre la previsualización, coordenadas relativas, arrastre inverso, dimensiones pares para vídeo y exactas al soltar para imágenes. Rune `a32440d`. El consumidor controla idioma, color, acciones y ventana. | Grabador, Capturador |
 
 Solo `Unavailable` identifica fallos previos a la solicitud de la fuente para los que cabe usar una captura fija. Cancelar o rechazar no lanza un segundo selector.
