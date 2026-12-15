@@ -5,7 +5,9 @@ Fuente privada de las piezas compartidas para Linux. Cada aplicación se compila
 | Paquete | Contrato | Consumidores |
 |---|---|---|
 | `desktop-capture` | Ejecutar en un worker. `with_sources` valida fuente, cursor y selección múltiple, solicita una sesión ScreenCast sin persistencia y cierra al salir. `None` es cancelación, `Err` fallo. Mantener `Input` hasta detener el pipeline. `Frames` sirve muestras RGBA prestadas a resolución física. | Grabador, Capturador |
-| `desktop-region` | `Crop` y selector Rune sobre la previsualización, coordenadas relativas, arrastre inverso y dimensiones pares. Rune `a32440d`. El consumidor controla idioma, color, acciones y ventana. | Grabador, Capturador |
+| `desktop-region` | `Crop` y selector Rune sobre la previsualización, coordenadas relativas, arrastre inverso, dimensiones pares para vídeo y exactas al soltar para imágenes. Rune `a32440d`. El consumidor controla idioma, color, acciones y ventana. | Grabador, Capturador |
+
+Solo `Unavailable` identifica fallos previos a la solicitud de la fuente para los que cabe usar una captura fija. Cancelar o rechazar no lanza un segundo selector.
 
 El portal devuelve ventanas o monitores según sus capacidades y el consentimiento. La región se recorta en el cliente. Ninguna aplicación debe suponer soporte solo por el nombre del escritorio. Grabador decide codificación y audio. Capturador decide recorte, solape, límite, salida y selección de formatos. Para portapapeles usamos `ClipboardOffer` de Rune directamente.
 
