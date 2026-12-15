@@ -22,7 +22,7 @@ for package in desktop-capture desktop-region; do
     if [[ -z ${2:-} ]]; then
         if ! diff -qr "$package" "$dest" >/dev/null 2>&1; then
             mkdir -p "$dest/src"
-            cp "$package/Cargo.toml" "$dest/"
+            cp "$package/Cargo.toml" "$package/LICENSE" "$dest/"
             cp "$package/src/lib.rs" "$dest/src/"
         fi
         sed -i "$entry{n;s/^version = .*/version = \"$version\"/;}" "$app/Cargo.lock"
