@@ -1,0 +1,24 @@
+name: Linux compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  public-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: desktop-platform
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: javicordero/capturador
+          path: capturador
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgstreamer1.0-dev gstreamer1.0-plugins-base libxkbcommon-dev libwayland-dev
+      - run: desktop-platform/update.sh --apply capturador

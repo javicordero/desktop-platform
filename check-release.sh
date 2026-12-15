@@ -8,6 +8,7 @@ if [[ $# != 1 || ( $1 != capturador && $1 != grabador ) ]]; then
 fi
 app="../$1"
 ./sync.sh "$1" --check
+git -C "$app" diff --quiet HEAD -- Cargo.lock || { echo "Uncommitted Cargo.lock" >&2; exit 1; }
 for package in desktop-capture desktop-region; do
     for repo in . "$app"; do
         path="$package"
