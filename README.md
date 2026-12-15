@@ -48,4 +48,4 @@ En pushes a `main` y solicitudes de cambios, GitHub Actions aplica el candidato 
 
 ## Antes de publicar un consumidor
 
-Con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si falla, revisa las diferencias antes de sincronizar. Es un paso local previo a la etiqueta o publicación manual; no necesita credenciales en la CI del consumidor.
+Con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si coincide, no ejecutes `update.sh`. Si la copia está desactualizada y limpia, ejecuta `./update.sh --apply capturador` o `./update.sh --apply grabador` solo para el consumidor afectado. Revisa, confirma y repite la comprobación antes de publicar. Ante otros fallos, detén la publicación y revisa la causa. Es un paso local previo a la etiqueta o publicación manual de una versión, no a cada push; no necesita credenciales en la CI del consumidor.
