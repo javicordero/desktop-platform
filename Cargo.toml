@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["desktop-capture", "desktop-region"]
+exclude = ["rune-updater"]
 
 [patch.crates-io]
 wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "a32440d3cf787e90bb9eafcf6618ea1b67eadfac" }
