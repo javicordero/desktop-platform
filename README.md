@@ -11,9 +11,13 @@ Solo `Unavailable` identifica fallos previos a la solicitud de la fuente para lo
 
 El portal devuelve ventanas o monitores según sus capacidades y el consentimiento. La región se recorta en el cliente. Ninguna aplicación debe suponer soporte solo por el nombre del escritorio. Grabador decide codificación y audio. Capturador decide recorte, solape, límite, salida y selección de formatos. Para portapapeles usamos `ClipboardOffer` de Rune directamente.
 
+## Actualizador independiente
+
+[`rune-updater`](rune-updater/README.md) verifica e instala actualizaciones firmadas. Tiene su propio lockfile y ciclo de versiones fuera del workspace de captura. Para comparar una copia usa `python3 rune-updater/sync.py --check capturador`. Los controles de captura no sincronizan el actualizador.
+
 ## Licencia
 
-[MIT](LICENSE). Cada paquete conserva su aviso en `LICENSE`, también al copiarlo a `vendor/`.
+[MIT](LICENSE). Cada paquete de captura conserva su aviso en `LICENSE`, también al copiarlo a `vendor/`.
 
 ## Mantener
 
@@ -27,7 +31,7 @@ cargo test --locked --workspace
 
 ## Versiones y actualizaciones
 
-Los dos paquetes avanzan juntos. `v0.2.1` incorpora la licencia MIT y sincroniza los avisos. `v0.2.0` añade diagnóstico sin abrir el diálogo de permisos, comprobación compartida de complementos y un contorno de selección que contrasta con el acento. Antes de 1.0, sube el segundo número para cambios de contrato y el tercero para correcciones compatibles. Versiona ambos manifiestos y `Cargo.lock`, prueba las copias y etiqueta el commit validado. La etiqueta de la plataforma no publica una versión de las aplicaciones.
+Los dos paquetes de captura avanzan juntos. `v0.2.1` incorpora la licencia MIT y sincroniza los avisos. `v0.2.0` añade diagnóstico sin abrir el diálogo de permisos, comprobación compartida de complementos y un contorno de selección que contrasta con el acento. Antes de 1.0, sube el segundo número para cambios de contrato y el tercero para correcciones compatibles. Versiona ambos manifiestos y `Cargo.lock`, prueba las copias y etiqueta el commit validado. La etiqueta de la plataforma no publica una versión de las aplicaciones.
 
 Ejecuta `capturador --desktop-capabilities` o `grabador --desktop-capabilities` en Linux. El diagnóstico consulta las propiedades de ScreenCast con un límite de cinco segundos, sin solicitar una sesión, y comprueba los complementos que requiere cada consumidor para vídeo. `supports` filtra fuentes y cursores; no garantiza permisos, dos pantallas disponibles ni entrega de datos. El audio opcional se valida al solicitarlo. Como en [OBS](https://github.com/obsproject/obs-studio/blob/master/plugins/linux-pipewire/screencast-portal.c), se usa la información del portal en lugar del nombre del escritorio.
 
@@ -52,4 +56,4 @@ En pushes a `main` y solicitudes de cambios, GitHub Actions aplica el candidato 
 
 ## Antes de publicar un consumidor
 
-Con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si coincide, no ejecutes `update.sh`. Si la copia está desactualizada y limpia, ejecuta `./update.sh --apply capturador` o `./update.sh --apply grabador` solo para el consumidor afectado. Revisa, confirma y repite la comprobación antes de publicar. Ante otros fallos, detén la publicación y revisa la causa. El flujo de publicación de cada aplicación repite esta comprobación contra `main` antes de compilar y firmar. Si la fuente no se puede consultar o hay diferencias, el flujo se detiene. Los pushes ordinarios de las aplicaciones no ejecutan este control.
+Para los consumidores de captura, con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si coincide, no ejecutes `update.sh`. Si la copia está desactualizada y limpia, ejecuta `./update.sh --apply capturador` o `./update.sh --apply grabador` solo para el consumidor afectado. Revisa, confirma y repite la comprobación antes de publicar. Ante otros fallos, detén la publicación y revisa la causa. El flujo de publicación de cada aplicación repite esta comprobación contra `main` antes de compilar y firmar. Si la fuente no se puede consultar o hay diferencias, el flujo se detiene. Los pushes ordinarios de las aplicaciones no ejecutan este control.
