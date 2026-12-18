@@ -56,4 +56,6 @@ En pushes a `main` y solicitudes de cambios, GitHub Actions aplica el candidato 
 
 ## Antes de publicar un consumidor
 
+`check-release.sh` comprueba las copias de los paquetes. Después, cada aplicación valida sus flujos esenciales con el candidato real en los dos equipos de referencia antes de una estable. En captura, comprueba que el usuario puede seleccionar una fuente y que el consumidor recibe fotogramas útiles; detectar el portal no demuestra ese recorrido.
+
 Para los consumidores de captura, con la fuente pública actualizada y las copias confirmadas, ejecuta `./check-release.sh capturador` o `./check-release.sh grabador`. Compara archivos y árboles Git de los dos paquetes e imprime las revisiones verificadas. Si coincide, no ejecutes `update.sh`. Si la copia está desactualizada y limpia, ejecuta `./update.sh --apply capturador` o `./update.sh --apply grabador` solo para el consumidor afectado. Revisa, confirma y repite la comprobación antes de publicar. Ante otros fallos, detén la publicación y revisa la causa. El flujo de publicación de cada aplicación repite esta comprobación contra `main` antes de compilar y firmar. Si la fuente no se puede consultar o hay diferencias, el flujo se detiene. Los pushes ordinarios de las aplicaciones no ejecutan este control.
