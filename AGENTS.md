@@ -1,6 +1,8 @@
 # Mantenimiento de desktop-platform
 
-- Lee `README.md` y `../rune-desktop-guidelines/arquitectura-linux.md`. Comprueba `git status --short --branch` en cada repositorio y sincroniza con `git pull --ff-only` si está limpio. Respeta cambios ajenos.
+Para las tareas comunes consulta `../mypc/AGENTS.md` · `../mypc/projects/desktop-platform/`. La compilación debe funcionar sin este repositorio privado.
+
+- Lee `README.md` y `../mypc/standards/arquitectura-linux.md`. Comprueba `git status --short --branch` en cada repositorio y sincroniza solo con autorización. Respeta cambios ajenos.
 - Solo Linux. Antes de extraer una pieza confirma dos consumidores con el mismo contrato y comprueba Rune y bibliotecas mantenidas. Mantén en cada aplicación sus decisiones de producto. Actualiza el catálogo y los candidatos de la guía.
 - Modifica aquí la fuente. Ejecuta `cargo fmt --all --check`, `cargo test --workspace --locked` y `cargo clippy --workspace --locked --all-targets -- -D warnings`. Registra revisiones, pruebas reales y límites.
 - Para `rune-updater`, sigue `rune-updater/README.md`: formato, Clippy, pruebas y smoke desde su directorio, y `sync.py --check` con los consumidores explícitos. Su versión y lockfile son independientes.
